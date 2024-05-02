@@ -37,7 +37,7 @@ To add a project
 1) Navigate to an existing project or create a new one
 2) Press the "Analyze" button
 
-## Creating a new config file
+### Creating a new config file
 1) Navigate to an existing project or create a new one
 2) Press the "Create config" button
 3) (Optionally) Press the "Edit config" button to open the config file in your default text editor
