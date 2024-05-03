@@ -95,7 +95,11 @@ Checks if the API is running.
 ## Configuration options
 
 When a analyzer-config.json file is created, it includes all of the options at default settings. Here is a list of them and what they're for.
-The `enabled` field is available on all analyzers.
+The `enabled` and `severity` fields are available on all analyzers.
+
+`severity` can have the following values: `suggestion`, `warning`, `error`
+
+Each issue will increase the "Severity Score", the amount it increases by is based on the number specified in the `severities` section of the configuration. When running using --output-console and the Severity Score exceeds the specified threshold in `code_guard` `max_allowed_severity_score` and `fail_on_reach_severity_score` is set to `true` then the analyzer will terminate with exit code 1 to indicate failure.
 
 ### class_parents analyzer
 Looks for classes with too many parents.
