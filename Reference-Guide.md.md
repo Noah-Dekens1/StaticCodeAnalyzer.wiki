@@ -61,7 +61,7 @@ Returns a list of projects.
 Creates a new project.
 Takes in a JSON body with "Name" and "Path" string fields.
 
-```
+```json
 {
   "Name": "Static Code Analyzer",
   "Path": "C:/Code/StaticCodeAnalyzer"
@@ -140,7 +140,7 @@ Looks for nested ternary expressions
 ### partial_variable_assignment
 Looks for variable declarations where only a part of the variables are assigned, for example
 
-```
+```cs
 int a, b = 0; // only b is assigned to here
 ```
 
