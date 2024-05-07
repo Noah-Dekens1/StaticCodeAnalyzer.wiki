@@ -10,7 +10,7 @@ NOTE: This reference guide assumes the .NET tool is installed as a global tool (
 The basic usage is `analyzer [command] [options]`.
 
 ### Analyze a project
-`analyzer analyze` will analyze the current directory, optionally a directory can be specified like `analyze analyze "C:/Path/To/Project"`to analyze a specific directory.
+`analyzer analyze` will analyze the current directory, optionally a directory can be specified like `analyzer analyze "C:/Path/To/Project"`to analyze a specific directory.
 
 For running in headless environments like a CI/CD pipeline, the flag `--output-console` can be used to analyze the repository and display the results in the console output. The issue locations are colored using ANSI colors which should display correctly in most terminals (but may not work everywhere).
 
@@ -19,6 +19,11 @@ Analyzing a project will also launch the web interface when finished (unless run
 ### Starting the web interface
 While the web interface will launch automatically when an analysis finishes. It will also keep the current terminal active. To prevent this, you can open a separate terminal and run the `analyzer launch` command there instead.
 
+## Data
+All data is stored locally in an SQLite database. The database file can be found at `%localappdata%/StaticCodeAnalyzer/data.db`.
+Since all source files containing issues need to be stored for each report the file may grow big over time. Deleting projects/reports can help keep the size down but keep in mind that the actual disk usage won't directly decrease (but new content that doesn't go over the current file size will overwrite old deleted content instead).
+
+Any analysis started with the `--output-console` flag will not use the database at all.
 
 ## Web Application
 The web application is a visual and interactive frontend that can display all of the projects, reports, and issues. It can also perform common actions like starting an analysis and creating a default config file.
