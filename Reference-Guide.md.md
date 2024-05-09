@@ -106,6 +106,9 @@ The `enabled` and `severity` fields are available on all analyzers.
 
 Each issue will increase the "Severity Score", the amount it increases by is based on the number specified in the `severities` section of the configuration. When running using --output-console and the Severity Score exceeds the specified threshold in `code_guard` `max_allowed_severity_score` and `fail_on_reach_severity_score` is set to `true` then the analyzer will terminate with exit code 1 to indicate failure.
 
+To exclude any directory you can use a relative path or glob pattern in the `directories` `excluded` section.
+For example `"/**/Migrations/*.cs"` can be used to prevent analyzing migration files.
+
 ### class_parents analyzer
 Looks for classes with too many parents.
 
